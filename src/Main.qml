@@ -19,12 +19,76 @@ Kirigami.ApplicationWindow {
 
     // Set the first page that will be loaded when the app opens
     // This can also be set to an id of a Kirigami.Page
-    pageStack.initialPage: Kirigami.Page {
-        Controls.Label {
-            // Center label horizontally and vertically within parent object
-            anchors.centerIn: parent
-            text: i18n("Welcome to Meridian Virtual Manager, a frontend for libvirt")
+    //
+    pageStack.globalToolBar.style: Kirigami.ApplicationHeaderStyle.ToolBar
+
+
+    pageStack.initialPage: Kirigami.ScrollablePage {
+        // Other page properties...
+        actions: [
+            Kirigami.Action {
+                id: createAction
+                icon.name: "list-add-symbolic"
+                text: i18nc("@action:button", "Create")
+                onTriggered: kountdownModel.append({
+                    name: "Create new virtual machine",
+                    description: "Congratulations, your Kirigami Action works!",
+                    date: 1000
+                })
+            }
+        ]
+
+        actions: [
+            Kirigami.Action {
+                id: configureAction
+                icon.name: "list-add-symbolic"
+                text: i18nc("@action:button", "Configure")
+                onTriggered: kountdownModel.append({
+                    name: "Configure virtual machine",
+                    description: "Congratulations, your Kirigami Action works!",
+                    date: 1000
+                })
+            }
+        ]
+
+        actions: [
+            Kirigami.Action {
+                id: importAction
+                icon.name: "list-add-symbolic"
+                text: i18nc("@action:button", "Import")
+                onTriggered: kountdownModel.append({
+                    name: "Import virtual machine",
+                    description: "Congratulations, your Kirigami Action works!",
+                    date: 1000
+                })
+            }
+        ]
+
+        actions: [
+            Kirigami.Action {
+                id: importAction
+                icon.name: "list-add-symbolic"
+                text: i18nc("@action:button", "Export")
+                onTriggered: kountdownModel.append({
+                    name: "Export virtual machine",
+                    description: "Congratulations, your Kirigami Action works!",
+                    date: 1000
+                })
+            }
+        ]
+
+        ListModel {
+            id: virtualMachineListModel
+            ListElement {
+                name: "Virtual Machine 1"
+                description: "This is a test virtual machine for the list"
+                date: 100
+            }
+            ListElement {
+                name: "Virtual Machine 2"
+                description: "This is a test virtual machine for the list"
+                date: 100
+            }
         }
     }
 }
-
