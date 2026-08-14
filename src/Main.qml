@@ -22,6 +22,19 @@ Kirigami.ApplicationWindow {
     //
     pageStack.globalToolBar.style: Kirigami.ApplicationHeaderStyle.ToolBar
 
+    ListModel {
+        id: kountdownModel
+        ListElement {
+            name: "Virtual Machine 1"
+            description: "This is a test virtual machine for the list"
+            date: 100
+        }
+        ListElement {
+            name: "Virtual Machine 2"
+            description: "This is a test virtual machine for the list"
+            date: 100
+        }
+    }
 
     pageStack.initialPage: Kirigami.ScrollablePage {
         // Other page properties...
@@ -35,10 +48,8 @@ Kirigami.ApplicationWindow {
                     description: "Congratulations, your Kirigami Action works!",
                     date: 1000
                 })
-            }
-        ]
+            },
 
-        actions: [
             Kirigami.Action {
                 id: configureAction
                 icon.name: "list-add-symbolic"
@@ -48,10 +59,8 @@ Kirigami.ApplicationWindow {
                     description: "Congratulations, your Kirigami Action works!",
                     date: 1000
                 })
-            }
-        ]
+            },
 
-        actions: [
             Kirigami.Action {
                 id: importAction
                 icon.name: "list-add-symbolic"
@@ -61,12 +70,10 @@ Kirigami.ApplicationWindow {
                     description: "Congratulations, your Kirigami Action works!",
                     date: 1000
                 })
-            }
-        ]
+            },
 
-        actions: [
             Kirigami.Action {
-                id: importAction
+                id: exportAction
                 icon.name: "list-add-symbolic"
                 text: i18nc("@action:button", "Export")
                 onTriggered: kountdownModel.append({
@@ -77,18 +84,5 @@ Kirigami.ApplicationWindow {
             }
         ]
 
-        ListModel {
-            id: virtualMachineListModel
-            ListElement {
-                name: "Virtual Machine 1"
-                description: "This is a test virtual machine for the list"
-                date: 100
-            }
-            ListElement {
-                name: "Virtual Machine 2"
-                description: "This is a test virtual machine for the list"
-                date: 100
-            }
-        }
     }
 }
