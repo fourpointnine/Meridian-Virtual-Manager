@@ -1,93 +1,57 @@
-// Includes relevant modules used by the QML
 import QtQuick
-import QtQuick.Layouts
 import QtQuick.Controls as Controls
 import org.kde.kirigami as Kirigami
 
-// Provides basic features needed for all kirigami applications
 Kirigami.ApplicationWindow {
-    // Unique identifier to reference this object
-    id: root
+    title: "List of Plasma products"
+    width: 600
+    height: 400
 
-    width: 400
-    height: 300
+    globalDrawer: Kirigami.GlobalDrawer {
+    isMenu: true
+    actions: [
+        Kirigami.Action {
+            text: i18n("Exposing to QML")
+            icon.name: "kde"
+            onTriggered: pageStack.push(Qt.createComponent("org.kde.tutorial.components", "ExposePage"))
+        },
 
-    // Window title
-    // i18nc() makes a string translatable
-    // and provides additional context for the translators
-    title: i18nc("@title:window", "GUI goes here")
+        Kirigami.Action {
 
-    // Set the first page that will be loaded when the app opens
-    // This can also be set to an id of a Kirigami.Page
-    //
-    pageStack.globalToolBar.style: Kirigami.ApplicationHeaderStyle.ToolBar
+            text: i18n("C++ models in QML")
 
+            icon.name: "kde"
+
+            onTriggered: pageStack.push(Qt.createComponent("org.kde.tutorial.components", "ModelsPage"))
+
+        },
+
+        Kirigami.Action {
+            text: i18n("Quit")
+            icon.name: "application-exit-symbolic"
+            shortcut: StandardKey.Quit
+            onTriggered: Qt.quit()
+        }
+    ]
+    }
 
     pageStack.initialPage: Kirigami.ScrollablePage {
-        // Other page properties...
-        actions: [
-            Kirigami.Action {
-                id: createAction
-                icon.name: "list-add-symbolic"
-                text: i18nc("@action:button", "Create")
-                onTriggered: kountdownModel.append({
-                    name: "Create new virtual machine",
-                    description: "Congratulations, your Kirigami Action works!",
-                    date: 1000
-                })
-            }
-        ]
-
-        actions: [
-            Kirigami.Action {
-                id: configureAction
-                icon.name: "list-add-symbolic"
-                text: i18nc("@action:button", "Configure")
-                onTriggered: kountdownModel.append({
-                    name: "Configure virtual machine",
-                    description: "Congratulations, your Kirigami Action works!",
-                    date: 1000
-                })
-            }
-        ]
-
-        actions: [
-            Kirigami.Action {
-                id: importAction
-                icon.name: "list-add-symbolic"
-                text: i18nc("@action:button", "Import")
-                onTriggered: kountdownModel.append({
-                    name: "Import virtual machine",
-                    description: "Congratulations, your Kirigami Action works!",
-                    date: 1000
-                })
-            }
-        ]
-
-        actions: [
-            Kirigami.Action {
-                id: importAction
-                icon.name: "list-add-symbolic"
-                text: i18nc("@action:button", "Export")
-                onTriggered: kountdownModel.append({
-                    name: "Export virtual machine",
-                    description: "Congratulations, your Kirigami Action works!",
-                    date: 1000
-                })
-            }
-        ]
-
+        ListView {
+            anchors.fill: parent
+            model: plasmaProductsModel
+            delegate: listDelegate
+        }
         ListModel {
-            id: virtualMachineListModel
-            ListElement {
-                name: "Virtual Machine 1"
-                description: "This is a test virtual machine for the list"
-                date: 100
-            }
-            ListElement {
-                name: "Virtual Machine 2"
-                description: "This is a test virtual machine for the list"
-                date: 100
+            id: plasmaProductsModel
+            ListElement { product: "Plasma Desktop"; target: "desktop" }
+            ListElement { product: "Plasma Mobile";  target: "mobile" }
+            ListElement { product: "Plasma Bigscreen"; target: "TVs" }
+        }
+        Component {
+            id: listDelegate
+            Controls.ItemDelegate {
+                width: ListView.view.width
+                text: `${model.product} is KDE software developed for ${model.target} stored at index ${model.index} of this list`
             }
         }
     }
